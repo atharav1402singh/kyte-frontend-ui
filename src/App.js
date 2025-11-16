@@ -1,25 +1,30 @@
-import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Signup from "./pages/Signup";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import axios from "axios";
 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <nav style={{ padding: "10px", background: "#eee" }}>
-        <Link to="/signup" style={{ margin: "10px" }}>Signup</Link>
-        <Link to="/login" style={{ margin: "10px" }}>Login</Link>
-        <Link to="/dashboard" style={{ margin: "10px" }}>Dashboard</Link>
-      </nav>
+// FINAL FIXED BASE URL
+const API = axios.create({
+  baseURL:
+    process.env.NODE_ENV === "development"
+      ? "http://localhost:5001"   // ❗ NO /api here
+      : process.env.REACT_APP_API_BASE_URL ||
+        "https://kyte-backend-production.up.railway.app",
+});
 
-      <Routes>
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </BrowserRouter>
-  );
+// Attach token
+API.interceptors.request.use((req) => {
+  const token = localStorage.getItem("token");
+  if (token) req.headers.Authorization = `Bearer ${token}`;
+  return req;
+});
+
+// For dashboard connection test
+export const testConnection = async () => {
+  try {
+    const res = await API.get("/api"); // backend route
+    return res.data;
+  } catch (err) {
+    console.error("Backend test failed:", err.message);
+    return { success: false, message: "Backend not reachable" };
+  }
 };
 
-export default App;
+export default API;

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Kyte Ride — Real-time cab booking, live tracking, and seamless payments powered by Razorpay and Leaflet.js"
+    />
+
+    <title>Kyte Ride | Real-time Cab Tracking</title>
+
+    <!-- ✅ Leaflet Map Styles -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha512-sA+ePH6GzjzN2vLLaZxv2dU5+GzJKMcl+qEnA6vFyNnYeH5S3sQy7n2MkgMjhZ7PqFzy08Xsk8fQUdqk7F3lKw=="
+      crossorigin=""
+    />
+
+    <!-- ✅ Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- ✅ Optional Map Marker Fix (ensures icons display properly) -->
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .leaflet-container {
+        height: 80vh;
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      /* Custom button hover styles */
+      button:hover {
+        opacity: 0.9;
+      }
+
+      /* Center loader or fallback text */
+      #loading {
+        text-align: center;
+        margin-top: 100px;
+        font-family: Arial, sans-serif;
+        color: #444;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <!-- React App Root -->
+    <div id="root">
+      <div id="loading">🚖 Kyte is loading...</div>
+    </div>
+
+    <!-- ✅ Leaflet JS (for backup rendering before React loads) -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha512-sA+ePH6GzjzN2vLLaZxv2dU5+GzJKMcl+qEnA6vFyNnYeH5S3sQy7n2MkgMjhZ7PqFzy08Xsk8fQUdqk7F3lKw=="
+      crossorigin=""
+    ></script>
+  </body>
+</html>
